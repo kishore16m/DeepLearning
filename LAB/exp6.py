@@ -1,0 +1,14 @@
+import numpy as np
+def run(method,steps=100,lr=.1):
+    x=0.; velocity=0.; m=0.; v=0.
+    for t in range(1,steps+1):
+        g=2*(x-3)
+        if method=="Momentum":
+            velocity=.9*velocity+g; x-=lr*velocity
+        elif method=="Adam":
+            m=.9*m+.1*g; v=.999*v+.001*g*g
+            x-=lr*(m/(1-.9**t))/(np.sqrt(v/(1-.999**t))+1e-8)
+        else: x-=lr*g
+    return x,(x-3)**2
+for name in ["GD","SGD","Momentum","Adam"]:
+    x,loss=run(name); print(name,"x:",round(x,4),"loss:",round(loss,8))
